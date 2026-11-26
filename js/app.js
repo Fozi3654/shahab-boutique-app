@@ -699,21 +699,48 @@ function startClock() {
 // =========================================================================
 //  INIT
 // =========================================================================
-document.addEventListener('DOMContentLoaded', function () {
-  startClock();
-  updateCartBadge();
-  // Tab clicks
-  $$('.tab').forEach(function (t) {
-    t.addEventListener('click', function () {
-      var target = t.dataset.tab;
-      if (target === 'profile') {
-        go(loadUser() ? 'profile' : 'auth');
-      } else {
-        go(target);
+function initApp() {
+  try { startClock(); } catch (e) { console.warn('clock fail', e); }
+  try { updateCartBadge(); } catch (e) { console.warn('badge fail', e); }
+
+  // Event delegation روی tabbar — قاطع‌ترین روش
+  var tabbar = document.getElementById('tabbar');
+  if (tabbar) {
+    tabbar.addEventListener('click', function (e) {
+      var tab = e.target.closest ? e.target.closest('.tab') : null;
+      if (!tab) {
+        var n = e.target;
+        while (n && n !== tabbar) {
+          if (n.classList && n.classList.contains('tab')) { tab = n; break; }
+          n = n.parentNode;
+        }
+      }
+      if (!tab) return;
+      var target = tab.getAttribute('data-tab');
+      try {
+        if (target === 'profile') {
+          go(loadUser() ? 'profile' : 'auth');
+        } else {
+          go(target);
+        }
+      } catch (err) {
+        console.error('tab go error', err);
+        alert('خطا: ' + (err && err.message));
       }
     });
-  });
-  render();
-});
+  }
+
+  try { render(); } catch (e) {
+    console.error('initial render fail', e);
+    var el = document.getElementById('jsError');
+    if (el) { el.textContent = 'خطای رندر: ' + e.message; el.style.display = 'block'; }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();  // DOM قبلاً لود شده
+}
 
 })();
