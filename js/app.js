@@ -96,6 +96,11 @@ function render() {
   var screen = document.createElement('div');
   screen.className = 'screen';
 
+  // ابتدا screen را به DOM اضافه کن تا querySelector کار کند
+  root.innerHTML = '';
+  root.appendChild(screen);
+
+  // سپس محتوا و event listener ها را روی element های متصل به DOM ست کن
   switch (state.tab) {
     case 'home':     renderHome(screen); break;
     case 'catalog':  renderCatalog(screen); break;
@@ -108,8 +113,6 @@ function render() {
     case 'auth':     renderAuth(screen); break;
     default:         renderHome(screen);
   }
-  root.innerHTML = '';
-  root.appendChild(screen);
 }
 
 // =========================================================================
