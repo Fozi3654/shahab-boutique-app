@@ -125,9 +125,8 @@ function renderHome(screen) {
       '<img class="home-hero__img" src="assets/hero.webp" alt="بوتیک شهاب">',
       '<div class="home-hero__overlay"></div>',
       '<div class="home-hero__text">',
-        '<span class="home-hero__badge">فصل جدید ۱۴۰۵</span>',
         '<h1 class="home-hero__title">بوتیک شهاب</h1>',
-        '<p class="home-hero__sub">پوشاک اصل مردانه، در یک لمس.</p>',
+        '<p class="home-hero__sub">به پایین اسکرول کنید</p>',
       '</div>',
     '</div>',
 
