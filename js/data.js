@@ -255,10 +255,10 @@ SHAHAB.products = [
 SHAHAB.categoryList = [
   { slug: 'tshirt',    name: 'تی‌شرت',    cover: 'assets/products/tshirt-y3.webp' },
   { slug: 'shirt',     name: 'پیراهن',     cover: 'assets/products/shirt-green.webp' },
-  { slug: 'jacket',    name: 'کاپشن',      cover: 'assets/banners/banner-jackets.webp' },
+  { slug: 'jacket',    name: 'کاپشن',      cover: 'assets/banner-jackets.webp' },
   { slug: 'pants',     name: 'شلوار',      cover: 'assets/products/jeans-blue-folded.webp' },
   { slug: 'accessory', name: 'اکسسوری',   cover: 'assets/products/accessory-brown.webp' },
-  { slug: 'couple',    name: 'ست دونفره', cover: 'assets/banners/banner-couples.webp' }
+  { slug: 'couple',    name: 'ست دونفره', cover: 'assets/banner-couples.webp' }
 ];
 
 // فصل‌ها
