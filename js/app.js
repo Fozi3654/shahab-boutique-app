@@ -238,11 +238,14 @@ function renderCatalog(screen) {
 
 function prodCardHTML(p) {
   var pr = calcPrices(p.basePrice);
+  var hasBack = p.images.length > 1;
   return [
     '<article class="prod-card" data-pid="', p.id, '">',
       '<div class="prod-card__media">',
         '<span class="prod-card__disc">', toFa(pr.discount), '٪</span>',
-        '<img class="prod-card__img" src="', p.images[0].url, '" alt="', p.name, '" loading="lazy">',
+        '<img class="prod-card__img prod-card__img--front" src="', p.images[0].url, '" alt="', p.name, '" loading="lazy">',
+        hasBack ? '<img class="prod-card__img prod-card__img--back" src="' + p.images[1].url + '" alt="' + p.name + ' — پشت" loading="lazy">' : '',
+        hasBack ? '<button class="prod-card__flip" type="button" data-flip aria-label="تعویض نما"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></button>' : '',
       '</div>',
       '<div class="prod-card__body">',
         '<h3 class="prod-card__name">', p.name, '</h3>',
@@ -257,7 +260,14 @@ function prodCardHTML(p) {
 
 function bindProductCards(scope) {
   $$('.prod-card[data-pid]', scope).forEach(function (card) {
-    card.addEventListener('click', function () {
+    card.addEventListener('click', function (e) {
+      // کلیک روی دکمه flip فقط عکس را عوض کند، نه باز کردن جزئیات
+      if (e.target.closest && e.target.closest('[data-flip]')) {
+        var media = card.querySelector('.prod-card__media');
+        if (media) media.classList.toggle('is-flipped');
+        e.stopPropagation();
+        return;
+      }
       go('product', { productId: card.dataset.pid, prodColorIdx: 0, prodSize: null, prodImgIdx: 0 });
     });
   });
